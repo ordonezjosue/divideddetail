@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Divided Detail | Mobile Detailing</title>
+
+  <!-- Google Font (Optional) -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ================================
+       CSS VARIABLES & GLOBAL STYLES
+       ================================ */
+    :root {
+      --bg-main: #050608;
+      --bg-elevated: #10121a;
+      --bg-elevated-soft: #151824;
+      --text-main: #f5f7ff;
+      --text-muted: #a0a4c0;
+      --accent-primary: #00e5ff;   /* Neon cyan */
+      --accent-secondary: #ff4fd8; /* Neon pink/purple */
+      --accent-green: #39ff14;     /* Neon green (for small highlights) */
+      --border-soft: rgba(255, 255, 255, 0.06);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.7);
+      --transition-fast: 0.2s ease;
+      --transition-med: 0.3s ease;
+      --nav-height: 80px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #111322 0, #050608 50%, #020308 100%);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    /* ================================
+       LAYOUT HELPERS
+       ================================ */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 4.5rem 0;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      text-align: center;
+    }
+
+    .section-subtitle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin: 0.5rem auto 2.5rem;
+      text-align: center;
+    }
+
+    /* ================================
+       HEADER & NAVBAR
+       ================================ */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: linear-gradient(to bottom, rgba(5, 6, 8, 0.95), rgba(5, 6, 8, 0.85), transparent);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .nav {
+      height: var(--nav-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-size: 1rem;
+    }
+
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, var(--accent-primary), var(--accent-secondary));
+      box-shadow:
+        0 0 16px rgba(0, 229, 255, 0.6),
+        0 0 36px rgba(255, 79, 216, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo-mark::after {
+      content: "";
+      position: absolute;
+      inset: 40%;
+      border-radius: inherit;
+      border: 2px solid rgba(5, 6, 8, 0.85);
+      transform: rotate(35deg);
+    }
+
+    .logo span {
+      display: block;
+    }
+
+    .logo-main {
+      font-size: 1.05rem;
+    }
+
+    .logo-sub {
+      font-size: 0.7rem;
+      color: var(--accent-primary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.8rem;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      color: var(--text-muted);
+      transition: color var(--transition-fast);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+      transition: width var(--transition-fast);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      padding: 0.6rem 1.3rem;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 229, 255, 0.7);
+      background: radial-gradient(circle at 0 0, rgba(0, 229, 255, 0.16), transparent 60%);
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--accent-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition:
+        background var(--transition-med),
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast);
+      box-shadow: 0 0 0 rgba(0, 229, 255, 0);
+    }
+
+    .nav-cta:hover {
+      background: radial-gradient(circle at 0 0, rgba(0, 229, 255, 0.27), rgba(255, 79, 216, 0.1));
+      transform: translateY(-1px);
+      box-shadow:
+        0 0 18px rgba(0, 229, 255, 0.5),
+        0 0 24px rgba(255, 79, 216, 0.4);
+    }
+
+    /* Hamburger (mobile only) */
+    .nav-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(15, 17, 25, 0.95);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .nav-toggle-line {
+      width: 18px;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--text-main);
+      position: relative;
+      transition: all var(--transition-fast);
+    }
+
+    .nav-toggle-line::before,
+    .nav-toggle-line::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--text-main);
+      left: 0;
+      transition: all var(--transition-fast);
+    }
+
+    .nav-toggle-line::before {
+      top: -6px;
+    }
+
+    .nav-toggle-line::after {
+      top: 6px;
+    }
+
+    .nav-open .nav-toggle-line {
+      background: transparent;
+    }
+
+    .nav-open .nav-toggle-line::before {
+      transform: translateY(6px) rotate(45deg);
+    }
+
+    .nav-open .nav-toggle-line::after {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    /* ================================
+       HERO SECTION
+       ================================ */
+    .hero {
+      padding: 4.5rem 0 4rem;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 2.8rem;
+      align-items: center;
+    }
+
+    .hero-text {
+      position: relative;
+    }
+
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      color: var(--accent-primary);
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      background: rgba(12, 16, 32, 0.85);
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-chip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent-green);
+      box-shadow: 0 0 10px rgba(57, 255, 20, 0.8);
+    }
+
+    .hero-title {
+      font-size: clamp(2.35rem, 3vw + 1.5rem, 3.4rem);
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-title span {
+      background: linear-gradient(120deg, var(--accent-primary), var(--accent-secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-badge {
+      font-size: 0.8rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(13, 16, 26, 0.95);
+      color: var(--text-muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      align-items: center;
+    }
+
+    .btn-primary,
+    .btn-outline {
+      padding: 0.85rem 1.6rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .btn-primary {
+      background: radial-gradient(circle at 0 0, var(--accent-primary), var(--accent-secondary));
+      color: #050608;
+      box-shadow:
+        0 0 24px rgba(0, 229, 255, 0.7),
+        0 0 42px rgba(255, 79, 216, 0.7);
+      transition:
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast),
+        filter var(--transition-fast);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px) scale(1.01);
+      filter: brightness(1.03);
+      box-shadow:
+        0 0 30px rgba(0, 229, 255, 0.85),
+        0 0 52px rgba(255, 79, 216, 0.85);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--text-main);
+      transition:
+        background var(--transition-med),
+        color var(--transition-fast),
+        border-color var(--transition-fast);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .hero-note {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.7rem;
+    }
+
+    .hero-media {
+      position: relative;
+    }
+
+    .hero-card {
+      border-radius: 22px;
+      background: radial-gradient(circle at 10% 0, rgba(0, 229, 255, 0.16), rgba(5, 6, 8, 0.96));
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      padding: 1rem;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at 85% 10%, rgba(255, 79, 216, 0.26), transparent 50%);
+      z-index: -1;
+    }
+
+    .hero-card-inner {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      background: #05060a;
+      position: relative;
+    }
+
+    .hero-card-inner img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      filter: saturate(1.2) contrast(1.05);
+    }
+
+    .hero-card-label {
+      position: absolute;
+      bottom: 0.9rem;
+      left: 0.9rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      background: rgba(5, 6, 8, 0.8);
+      color: var(--accent-primary);
+      border: 1px solid rgba(0, 229, 255, 0.55);
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-floating {
+      position: absolute;
+      right: 0.4rem;
+      top: -0.6rem;
+      padding: 0.7rem 1rem;
+      border-radius: 14px;
+      background: rgba(10, 12, 20, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8);
+      font-size: 0.7rem;
+      max-width: 190px;
+    }
+
+    .hero-floating span {
+      font-weight: 500;
+      color: var(--accent-secondary);
+      display: block;
+    }
+
+    .hero-tag {
+      position: absolute;
+      left: -0.3rem;
+      bottom: 0.1rem;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      transform: rotate(-90deg);
+      transform-origin: left bottom;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+    }
+
+    /* ================================
+       SERVICES SECTION
+       ================================ */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--bg-elevated);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      padding: 1.4rem 1.3rem 1.5rem;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+      position: relative;
+      overflow: hidden;
+      transition:
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast),
+        border-color var(--transition-fast);
+    }
+
+    .service-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at 15% 0, rgba(0, 229, 255, 0.12), transparent 60%);
+      opacity: 0;
+      transition: opacity var(--transition-med);
+      pointer-events: none;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.8);
+      border-color: rgba(0, 229, 255, 0.35);
+    }
+
+    .service-card:hover::before {
+      opacity: 1;
+    }
+
+    .service-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 20% 0, var(--accent-primary), var(--accent-secondary));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      margin-bottom: 0.9rem;
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.6);
+    }
+
+    .service-title {
+      font-size: 1.02rem;
+      font-weight: 500;
+      margin-bottom: 0.4rem;
+    }
+
+    .service-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .service-tagline {
+      font-size: 0.75rem;
+      color: var(--accent-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    /* ================================
+       WHY CHOOSE US SECTION
+       ================================ */
+    .why-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .why-points {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+
+    .why-point {
+      background: var(--bg-elevated-soft);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-soft);
+      padding: 0.9rem 1rem;
+      font-size: 0.85rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .why-point-badge {
+      font-size: 0.7rem;
+      color: var(--accent-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      margin-bottom: 0.3rem;
+    }
+
+    .why-point-title {
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+    }
+
+    .why-point p {
+      color: var(--text-muted);
+      font-size: 0.83rem;
+    }
+
+    .why-highlight {
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.09), rgba(255, 79, 216, 0.04));
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      padding: 1rem 1.1rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .why-highlight strong {
+      color: var(--accent-primary);
+    }
+
+    /* ================================
+       GALLERY SECTION
+       ================================ */
+    .gallery-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .gallery-filter {
+      font-size: 0.78rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(10, 12, 20, 0.9);
+      cursor: default; /* purely visual right now */
+    }
+
+    .gallery-filter--active {
+      border-color: rgba(0, 229, 255, 0.7);
+      color: var(--accent-primary);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .gallery-item {
+      background: var(--bg-elevated);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-soft);
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.7);
+    }
+
+    .gallery-label {
+      position: absolute;
+      left: 0.7rem;
+      bottom: 0.6rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      background: rgba(0, 0, 0, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    /* ================================
+       TESTIMONIALS SECTION
+       ================================ */
+    .testimonials-wrapper {
+      max-width: 760px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .testimonial {
+      background: var(--bg-elevated);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      padding: 1.6rem 1.7rem;
+      box-shadow: var(--shadow-soft);
+      display: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .testimonial.active {
+      display: block;
+    }
+
+    .testimonial::before {
+      content: "“";
+      position: absolute;
+      top: -1.2rem;
+      left: 1.3rem;
+      font-size: 5rem;
+      color: rgba(255, 255, 255, 0.04);
+    }
+
+    .testimonial-text {
+      font-size: 0.95rem;
+      color: var(--text-main);
+      margin-bottom: 1rem;
+    }
+
+    .testimonial-name {
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .testimonial-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .testimonial-stars {
+      font-size: 0.9rem;
+      color: #ffc94e;
+      margin-bottom: 0.35rem;
+    }
+
+    .testimonial-controls {
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-top: 1.2rem;
+    }
+
+    .testimonial-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(12, 14, 22, 0.95);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.82rem;
+      transition:
+        background var(--transition-fast),
+        border-color var(--transition-fast),
+        transform var(--transition-fast);
+    }
+
+    .testimonial-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.4);
+      transform: translateY(-1px);
+    }
+
+    /* ================================
+       ABOUT SECTION
+       ================================ */
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 2.3rem;
+      align-items: center;
+    }
+
+    .badge-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      font-size: 0.82rem;
+      margin-top: 1rem;
+    }
+
+    .badge-list li {
+      background: var(--bg-elevated-soft);
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      padding: 0.45rem 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent-primary);
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.8);
+    }
+
+    .about-card {
+      background: var(--bg-elevated);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      padding: 1.1rem 1.2rem;
+      box-shadow: var(--shadow-soft);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .about-stat {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      margin-top: 0.7rem;
+    }
+
+    .about-stat span:first-child {
+      color: var(--text-muted);
+    }
+
+    .about-stat span:last-child {
+      color: var(--accent-primary);
+    }
+
+    /* ================================
+       CONTACT SECTION
+       ================================ */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 2.5rem;
+    }
+
+    .contact-card {
+      background: var(--bg-elevated);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      padding: 1.7rem 1.5rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .contact-info {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1.3rem;
+    }
+
+    .contact-info span {
+      display: block;
+    }
+
+    .contact-info strong {
+      color: var(--text-main);
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      margin-bottom: 0.35rem;
+      color: var(--text-muted);
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.6rem 0.8rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(8, 10, 16, 0.95);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.85rem;
+      outline: none;
+      transition:
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast),
+        background var(--transition-fast);
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(160, 164, 192, 0.7);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: rgba(0, 229, 255, 0.6);
+      box-shadow: 0 0 0 1px rgba(0, 229, 255, 0.35);
+      background: rgba(5, 7, 12, 0.95);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .contact-aside {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .contact-highlight {
+      margin-top: 1.1rem;
+      padding: 0.8rem 0.9rem;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      background: linear-gradient(135deg, rgba(0, 229, 255, 0.09), rgba(255, 79, 216, 0.06));
+      font-size: 0.8rem;
+    }
+
+    .contact-highlight strong {
+      color: var(--accent-primary);
+    }
+
+    /* ================================
+       FOOTER SECTION
+       ================================ */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 1.5rem 0 2rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: rgba(5, 6, 8, 0.98);
+      margin-top: 2rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-links a {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 0.8rem;
+      font-size: 0.9rem;
+    }
+
+    .footer-social a {
+      color: var(--accent-primary);
+    }
+
+    /* ================================
+       RESPONSIVE STYLES
+       ================================ */
+    @media (max-width: 992px) {
+      .hero-inner,
+      .why-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-media {
+        order: -1;
+      }
+
+      .hero-card-inner img {
+        height: 230px;
+      }
+
+      .services-grid,
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        top: var(--nav-height);
+        right: 0;
+        left: 0;
+        padding: 1rem 1.5rem 1.4rem;
+        flex-direction: column;
+        gap: 1rem;
+        background: rgba(5, 6, 10, 0.98);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        transform: translateY(-110%);
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          transform var(--transition-med),
+          opacity var(--transition-med);
+      }
+
+      .nav-open .nav-links {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .nav-cta {
+        display: none; /* keep mobile nav simple */
+      }
+
+      .hero {
+        padding-top: 3rem;
+      }
+
+      .hero-title {
+        font-size: 2.3rem;
+      }
+
+      .services-grid,
+      .why-points,
+      .gallery-grid,
+      .badge-list,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 3.5rem 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-card-inner img {
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ======================================
+       HEADER & NAVBAR
+       ====================================== -->
+  <header>
+    <div class="container nav">
+      <a href="#hero" class="logo">
+        <div class="logo-mark"></div>
+        <div>
+          <span class="logo-main">Divided Detail</span>
+          <span class="logo-sub">Mobile Detailing</span>
+        </div>
+      </a>
+
+      <nav>
+        <div class="nav-links">
+          <a href="#services">Services</a>
+          <a href="#why">Why Us</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#testimonials">Reviews</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+
+      <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});">
+        <span>Book Now</span>
+        <span>➜</span>
+      </button>
+
+      <!-- Mobile hamburger toggle -->
+      <button class="nav-toggle" aria-label="Toggle navigation" id="navToggle">
+        <div class="nav-toggle-line"></div>
+      </button>
+    </div>
+  </header>
+
+  <!-- ======================================
+       HERO SECTION
+       ====================================== -->
+  <main id="hero" class="hero">
+    <div class="container hero-inner">
+      <!-- Left side: Text -->
+      <div class="hero-text">
+        <div class="hero-chip">
+          <span class="hero-chip-dot"></span>
+          <span>We bring the detail shop to you</span>
+        </div>
+
+        <h1 class="hero-title">
+          Experience <span>Unmatched</span> Mobile Detailing.
+        </h1>
+
+        <p class="hero-subtitle">
+          Divided Detail delivers premium, meticulous cleaning for cars, vans, work vans, RVs, and boats —
+          right at your driveway, dock, or job site.
+        </p>
+
+        <div class="hero-badges">
+          <div class="hero-badge">✔ On-site service</div>
+          <div class="hero-badge">✔ Professional-grade products</div>
+          <div class="hero-badge">✔ Attention to every detail</div>
+        </div>
+
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'});">
+            <span>Book Your Detail Now</span>
+          </button>
+
+          <button class="btn-outline" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'});">
+            <span>View Services</span>
+          </button>
+        </div>
+
+        <p class="hero-note">
+          No waiting rooms • No rideshares • Just show up to a freshly detailed vehicle.
+        </p>
+      </div>
+
+      <!-- Right side: Image / Visual -->
+      <div class="hero-media">
+        <div class="hero-card">
+          <div class="hero-card-inner">
+            <!-- Replace placeholder.jpg with your real image -->
+            <img src="placeholder.jpg" alt="Freshly detailed car with neon reflections" />
+            <div class="hero-card-label">Mobile Detail • On Location</div>
+          </div>
+
+          <div class="hero-floating">
+            <span>Premium Finish, Wherever You Are.</span>
+            Perfect for busy professionals, fleets, and weekend toys.
+          </div>
+
+          <div class="hero-tag">Cars • Work Vans • RVs • Boats</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ======================================
+       SERVICES SECTION
+       ====================================== -->
+  <section id="services">
+    <div class="container">
+      <h2 class="section-title">Services for Every Ride</h2>
+      <p class="section-subtitle">
+        From daily drivers to weekend warriors, we tailor each detail to your vehicle, your schedule,
+        and your expectations.
+      </p>
+
+      <div class="services-grid">
+        <!-- Cars & SUVs -->
+        <article class="service-card">
+          <div class="service-icon">🚗</div>
+          <h3 class="service-title">Cars & SUVs</h3>
+          <p class="service-desc">
+            Interior & exterior details designed to refresh, protect, and bring back that showroom glow.
+            Vacuum, steam clean, upholstery care, wheels, and more.
+          </p>
+          <p class="service-tagline">Ideal for: daily drivers & family vehicles</p>
+        </article>
+
+        <!-- Vans & Work Vans -->
+        <article class="service-card">
+          <div class="service-icon">🚐</div>
+          <h3 class="service-title">Vans & Work Vans</h3>
+          <p class="service-desc">
+            Clean, organized, and ready for business. We tackle cargo areas, seats, plastics, and heavy use
+            surfaces so your mobile office looks as pro as you are.
+          </p>
+          <p class="service-tagline">Ideal for: trades, contractors, fleets</p>
+        </article>
+
+        <!-- RVs & Motorhomes -->
+        <article class="service-card">
+          <div class="service-icon">🏕️</div>
+          <h3 class="service-title">RVs & Motorhomes</h3>
+          <p class="service-desc">
+            Full-size attention for full-size rigs. Exterior wash, wax, bug removal, and detailed interior
+            cleaning to keep your home-on-wheels road-trip ready.
+          </p>
+          <p class="service-tagline">Ideal for: seasonal & full-time RVers</p>
+        </article>
+
+        <!-- Boats & Watercraft -->
+        <article class="service-card">
+          <div class="service-icon">🚤</div>
+          <h3 class="service-title">Boats & Watercraft</h3>
+          <p class="service-desc">
+            From hull to helm: oxidation removal, gel coat protection, interior vinyl care, and glass so your
+            boat looks its best at the dock or on the water.
+          </p>
+          <p class="service-tagline">Ideal for: small boats up to large vessels</p>
+        </article>
+
+        <!-- Specialty: Ceramic Coating -->
+        <article class="service-card">
+          <div class="service-icon">✨</div>
+          <h3 class="service-title">Ceramic Coating</h3>
+          <p class="service-desc">
+            Long-lasting protection and unreal gloss. Ceramic coatings provide a hydrophobic, durable layer that beats
+            traditional waxes by months or years.
+          </p>
+          <p class="service-tagline">Add-on: Cars, RVs & boats</p>
+        </article>
+
+        <!-- Specialty: Paint Correction -->
+        <article class="service-card">
+          <div class="service-icon">🛠️</div>
+          <h3 class="service-title">Paint Correction</h3>
+          <p class="service-desc">
+            Swirl marks, light scratches, and dull paint don’t stand a chance. We safely correct and refine your paint
+            to restore depth and clarity.
+          </p>
+          <p class="service-tagline">Perfect before: ceramic coating</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================
+       WHY CHOOSE US SECTION
+       ====================================== -->
+  <section id="why">
+    <div class="container">
+      <h2 class="section-title">Why Choose Divided Detail?</h2>
+      <p class="section-subtitle">
+        We combine professional techniques, premium products, and true passion for detailing to deliver results
+        you’ll notice every time you step into your vehicle.
+      </p>
+
+      <div class="why-grid">
+        <div>
+          <div class="why-highlight">
+            <strong>We’re mobile.</strong> Instead of you finding time to get to a shop, we bring the shop-quality
+            results directly to you — at home, at work, or wherever your vehicle lives.
+          </div>
+
+          <div class="why-points" style="margin-top: 1.5rem;">
+            <div class="why-point">
+              <div class="why-point-badge">Convenience</div>
+              <div class="why-point-title">We Come to You</div>
+              <p>
+                Skip traffic, rideshares, and waiting rooms. Just hand us the keys and return to a vehicle
+                that looks and feels new.
+              </p>
+            </div>
+
+            <div class="why-point">
+              <div class="why-point-badge">Quality</div>
+              <div class="why-point-title">Professional Results</div>
+              <p>
+                From microfiber technique to pH-balanced cleaners, we use the right tools and methods for each surface.
+              </p>
+            </div>
+
+            <div class="why-point">
+              <div class="why-point-badge">Detail</div>
+              <div class="why-point-title">Obsessed with Clean</div>
+              <p>
+                Vents, crevices, cup holders, tight spots — we notice the small things, so your vehicle feels
+                truly detailed, not just “washed.”
+              </p>
+            </div>
+
+            <div class="why-point">
+              <div class="why-point-badge">Trust</div>
+              <div class="why-point-title">Customer Focused</div>
+              <p>
+                Transparent communication, clear expectations, and satisfaction-first service. Your repeat business
+                matters to us.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="about-card">
+            <p>
+              Whether you’re protecting a work van fleet, getting an RV ready for the season, or keeping a daily driver
+              spotless, Divided Detail treats every vehicle like it’s our own.
+            </p>
+
+            <div class="about-stat">
+              <span>Mobile coverage:</span>
+              <span>Homes, workplaces & marinas</span>
+            </div>
+            <div class="about-stat">
+              <span>Vehicle types:</span>
+              <span>Cars, vans, RVs, boats & more</span>
+            </div>
+            <div class="about-stat">
+              <span>Detail focus:</span>
+              <span>Interior & exterior perfection</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================
+       GALLERY / PORTFOLIO SECTION
+       ====================================== -->
+  <section id="gallery">
+    <div class="container">
+      <h2 class="section-title">Before &amp; After Gallery</h2>
+      <p class="section-subtitle">
+        See the difference professional mobile detailing makes. Replace these placeholders with your own
+        before-and-after shots.
+      </p>
+
+      <!-- Visual filters (non-functional placeholders for now) -->
+      <div class="gallery-filters">
+        <button class="gallery-filter gallery-filter--active" type="button">All</button>
+        <button class="gallery-filter" type="button">Cars</button>
+        <button class="gallery-filter" type="button">Vans</button>
+        <button class="gallery-filter" type="button">RVs</button>
+        <button class="gallery-filter" type="button">Boats</button>
+      </div>
+
+      <div class="gallery-grid">
+        <!-- Each gallery item uses placeholder.jpg -->
+        <figure class="gallery-item">
+          <img src="placeholder.jpg" alt="Before and after of detailed car exterior" />
+          <figcaption class="gallery-label">Car • Exterior Detail</figcaption>
+        </figure>
+
+        <figure class="gallery-item">
+          <img src="placeholder.jpg" alt="Cleaned car interior seats and dashboard" />
+          <figcaption class="gallery-label">Car • Interior Refresh</figcaption>
+        </figure>
+
+        <figure class="gallery-item">
+          <img src="placeholder.jpg" alt="Work van cargo area cleaned and organized" />
+          <figcaption class="gallery-label">Work Van • Cargo Area</figcaption>
+        </figure>
+
+        <figure class="gallery-item">
+          <img src="placeholder.jpg" alt="RV exterior shine after detailing" />
+          <figcaption class="gallery-label">RV • Full Detail</figcaption>
+        </figure>
+
+        <figure class="gallery-item">
+          <img src="placeholder.jpg" alt="Boat hull and deck cleaned and polished" />
+          <figcaption class="gallery-label">Boat • Dockside Detail</figcaption>
+        </figure>
+
+        <figure class="gallery-item">
+          <img src="placeholder.jpg" alt="Ceramic coated vehicle beading water" />
+          <figcaption class="gallery-label">Ceramic Coating • Hydrophobic</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================
+       TESTIMONIALS / REVIEWS SECTION
+       ====================================== -->
+  <section id="testimonials">
+    <div class="container">
+      <h2 class="section-title">Client Reviews</h2>
+      <p class="section-subtitle">
+        Here’s what customers are saying. Replace these with your actual reviews, star ratings, and names.
+      </p>
+
+      <div class="testimonials-wrapper">
+        <!-- Testimonial 1 -->
+        <article class="testimonial active">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">
+            “Divided Detail detailed my SUV in our driveway while I was working from home. When I came out,
+            it looked better than the day I bought it. The convenience is unreal.”
+          </p>
+          <div class="testimonial-name">Jordan M.</div>
+          <div class="testimonial-meta">Full interior & exterior detail • SUV</div>
+        </article>
+
+        <!-- Testimonial 2 -->
+        <article class="testimonial">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">
+            “They detailed two of our work vans on-site. Everything was on time, professional, and spotless.
+            We’ll definitely be booking our fleet with them again.”
+          </p>
+          <div class="testimonial-name">Atlas Electric</div>
+          <div class="testimonial-meta">Work vans • Fleet service</div>
+        </article>
+
+        <!-- Testimonial 3 -->
+        <article class="testimonial">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">
+            “Our RV had been sitting all winter and needed serious love. Divided Detail came out, corrected
+            the paint, and added a ceramic coating. It looks incredible and is so much easier to keep clean.”
+          </p>
+          <div class="testimonial-name">The Rivera Family</div>
+          <div class="testimonial-meta">RV • Paint correction & ceramic coating</div>
+        </article>
+
+        <div class="testimonial-controls">
+          <button class="testimonial-btn" type="button" id="prevTestimonial" aria-label="Previous review">‹</button>
+          <button class="testimonial-btn" type="button" id="nextTestimonial" aria-label="Next review">›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================
+       ABOUT US SECTION
+       ====================================== -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About Divided Detail</h2>
+      <p class="section-subtitle">
+        Divided Detail was built on one simple idea: premium detailing shouldn’t require you to give up your day.
+      </p>
+
+      <div class="about-grid">
+        <div>
+          <p style="font-size: 0.9rem; color: var(--text-muted);">
+            From the very first vehicle we detailed, our mission has been the same — combine high-level
+            craftsmanship with on-location convenience. Every appointment is a chance to protect your investment,
+            restore pride in your ride, and give you back time in your schedule.
+          </p>
+
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 0.9rem;">
+            We obsess over the small things: tight creases in seats, vents, plastics, and glass clarity. That’s why our
+            customers trust us with everything from daily drivers to RVs and boats that are part of the family.
+          </p>
+
+          <ul class="badge-list">
+            <li><span class="badge-dot"></span>Mobile-only, on-location service</li>
+            <li><span class="badge-dot"></span>Passion for premium finishes</li>
+            <li><span class="badge-dot"></span>Respect for your time & property</li>
+            <li><span class="badge-dot"></span>Detailing tailored to your vehicle</li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="about-card">
+            <p>
+              Ready for a detail experience that feels as elevated as the results? Let Divided Detail bring the shine to
+              you — wherever your vehicle is parked.
+            </p>
+            <div class="about-stat">
+              <span>Founded on:</span>
+              <span>Convenience & craftsmanship</span>
+            </div>
+            <div class="about-stat">
+              <span>Specialty:</span>
+              <span>Mobile detailing & protection</span>
+            </div>
+            <div class="about-stat">
+              <span>Best for:</span>
+              <span>Busy owners who love clean rides</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================
+       CONTACT SECTION
+       ====================================== -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Get a Free Quote</h2>
+      <p class="section-subtitle">
+        Ready to schedule your mobile detail? Share a few details about your vehicle and location, and we’ll follow up
+        with availability and pricing.
+      </p>
+
+      <div class="contact-grid">
+        <!-- Contact form -->
+        <div class="contact-card">
+          <div class="contact-info">
+            <!-- Replace with your real phone and email -->
+            <span><strong>Phone:</strong> (000) 000-0000</span>
+            <span><strong>Email:</strong> info@divideddetail.com</span>
+            <span><strong>Service Area:</strong> Your local coverage area here</span>
+          </div>
+
+          <form class="contact-form" action="#" method="post">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Name*</label>
+                <input type="text" id="name" name="name" required placeholder="Your full name" />
+              </div>
+              <div class="form-group">
+                <label for="email">Email*</label>
+                <input type="email" id="email" name="email" required placeholder="you@example.com" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="phone">Phone*</label>
+                <input type="tel" id="phone" name="phone" required placeholder="Best number to reach you" />
+              </div>
+              <div class="form-group">
+                <label for="vehicle">Vehicle Type</label>
+                <input type="text" id="vehicle" name="vehicle" placeholder="Car, work van, RV, boat, etc." />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Tell us about your vehicle & location*</label>
+              <textarea id="message" name="message" required placeholder="Where is the vehicle located? What service are you interested in?"></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary">
+              <span>Send Request</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Contact info / reassurance -->
+        <div class="contact-aside">
+          <p>
+            We know your schedule is busy — that’s why Divided Detail is fully mobile. Let us know when and where your
+            vehicle is available, and we’ll work with you to find a time that fits.
+          </p>
+
+          <div class="contact-highlight">
+            <strong>Quick Tip:</strong> For the fastest quote, include your vehicle type, approximate condition (light /
+            moderate / heavy cleaning), and if you’re interested in any specialty services like ceramic coating or paint
+            correction.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================
+       FOOTER SECTION
+       ====================================== -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        © <span id="year"></span> Divided Detail. All rights reserved.
+      </div>
+
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#why">Why Us</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div class="footer-social">
+        <!-- Replace # with real social links -->
+        <a href="#" aria-label="Divided Detail on Instagram">IG</a>
+        <a href="#" aria-label="Divided Detail on Facebook">FB</a>
+        <a href="#" aria-label="Divided Detail on TikTok">TT</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================
+       BASIC JAVASCRIPT (NAV + TESTIMONIALS)
+       ====================================== -->
+  <script>
+    // Mobile navigation toggle
+    const navToggle = document.getElementById("navToggle");
+    navToggle.addEventListener("click", () => {
+      document.body.classList.toggle("nav-open");
+    });
+
+    // Close mobile nav when clicking a link
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        document.body.classList.remove("nav-open");
+      });
+    });
+
+    // Testimonial carousel logic
+    const testimonials = document.querySelectorAll(".testimonial");
+    const prevBtn = document.getElementById("prevTestimonial");
+    const nextBtn = document.getElementById("nextTestimonial");
+
+    let currentTestimonial = 0;
+
+    function showTestimonial(index) {
+      testimonials.forEach((t, i) => {
+        t.classList.toggle("active", i === index);
+      });
+    }
+
+    function nextTestimonial() {
+      currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+      showTestimonial(currentTestimonial);
+    }
+
+    function prevTestimonialFn() {
+      currentTestimonial = (currentTestimonial - 1 + testimonials.length) % testimonials.length;
+      showTestimonial(currentTestimonial);
+    }
+
+    nextBtn.addEventListener("click", nextTestimonial);
+    prevBtn.addEventListener("click", prevTestimonialFn);
+
+    // Auto-rotate testimonials every 8 seconds
+    setInterval(nextTestimonial, 8000);
+
+    // Set current year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
